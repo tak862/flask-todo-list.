@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans min-h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md m-4">
+        <h1 class="text-3xl font-extrabold text-gray-800 mb-6 text-center tracking-tight">ჩემი ToDo სია</h1>
+        
+        <form action="/add" method="POST" class="flex mb-6">
+            <input type="text" name="title" placeholder="რა გაქვს დასაგეგმი?" 
+                   class="flex-grow p-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-700" required>
+            <button type="submit" class="bg-indigo-600 text-white px-5 py-3 rounded-r-lg hover:bg-indigo-700 transition font-semibold">დამატება</button>
+        </form>
+
+        <ul class="space-y-3">
+            {% for todo in todo_list %}
+            <li class="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:shadow-sm transition">
+                <span class="flex-grow pr-4 text-lg {% if todo.complete %} line-through text-gray-400 {% else %} text-gray-700 {% endif %}">
+                    {{ todo.title }}
+                </span>
+                
+                <div class="flex space-x-2 shrink-0">
+                    <a href="/update/{{ todo.id }}" 
+                       class="text-xs font-semibold px-3 py-2 rounded-md transition {% if todo.complete %} bg-amber-100 text-amber-700 hover:bg-amber-200 {% else %} bg-emerald-100 text-emerald-700 hover:bg-emerald-200 {% endif %}">
+                        {% if todo.complete %} გაუქმება {% else %} შესრულდა {% endif %}
+                    </a>
+                    <a href="/delete/{{ todo.id }}" class="text-xs font-semibold bg-rose-100 text-rose-700 px-3 py-2 rounded-md hover:bg-rose-200 transition">
+                        წაშლა
+                    </a>
+                </div>
+            </li>
+            {% else %}
+            <p class="text-center text-gray-500 py-4">სია ცარიელია. დაამატე ახალი დავალება!</p>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>
